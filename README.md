@@ -165,8 +165,7 @@ server. On Enterprise and Edu, admins can also let chosen members add one.
 5. ChatGPT opens Tinq in your browser. Sign in if you aren't already, pick the workspace ChatGPT may
    search, and select **Allow**.
 
-To search, type `@` in the prompt box and choose Tinq. ChatGPT asks you to confirm each search. You
-can have it remember your answer for the rest of the conversation.
+To search, type `@` in the prompt box and choose Tinq.
 
 Each person who uses the plugin signs in with their own Tinq account and picks one of their own
 workspaces. To search a different workspace, remove the plugin and add it again.
