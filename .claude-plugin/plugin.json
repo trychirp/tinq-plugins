@@ -1,6 +1,6 @@
 {
   "name": "tinq",
-  "version": "0.1.0",
+  "version": "0.1.1",
   "description": "Search a Tinq workspace's documents from your AI client through Tinq's MCP server.",
   "author": {
     "name": "Chirp"
@@ -12,7 +12,7 @@
       "type": "string",
       "title": "Tinq URL",
       "description": "Where Tinq runs, without a trailing slash. Change it only for a self-hosted Tinq.",
-      "default": "https://tinq-vhkg.onrender.com"
+      "default": "https://app.tinq.ai"
     },
     "api_token": {
       "type": "string",

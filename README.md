@@ -1,14 +1,15 @@
 # Tinq for AI clients
 
 Connect Claude, Codex, VS Code, Cursor, Windsurf and other AI clients to
-[Tinq](https://tinq-vhkg.onrender.com), so they can search the documents in your Tinq workspace.
+[Tinq](https://app.tinq.ai), so they can search the documents in your Tinq workspace.
 
 Tinq runs an [MCP](https://modelcontextprotocol.io) server with one tool, `search-workspace`. This
 repo holds the setup for each client, and a skill that teaches an agent when and how to search.
 
 ## Before you start
 
-You need two things from Tinq:
+ChatGPT needs neither of the two things below: it signs you in to Tinq instead (see
+[ChatGPT](#chatgpt)). Every other client here needs two things from Tinq:
 
 1. **An API token.** In Tinq, open your profile menu, then **API Tokens**. Create a token with the
    `mcp.read` permission and copy it. Tinq shows it only once.
@@ -39,7 +40,7 @@ In **Settings**, **Connectors**, choose **Add custom connector**, then **API key
 enter:
 
 <!-- tinq:connector -->
-- **Remote MCP server URL:** `https://tinq-vhkg.onrender.com/mcp?workspace=YOUR_WORKSPACE_ID`
+- **Remote MCP server URL:** `https://app.tinq.ai/mcp?workspace=YOUR_WORKSPACE_ID`
 - **Request header:** `Authorization` with the value `Bearer YOUR_API_TOKEN`
 <!-- /tinq:connector -->
 
@@ -53,7 +54,7 @@ Add this to `~/.codex/config.toml`, with your workspace id in place of the place
 <!-- tinq:codex -->
 ```toml
 [mcp_servers.tinq]
-url = "https://tinq-vhkg.onrender.com/mcp?workspace=YOUR_WORKSPACE_ID"
+url = "https://app.tinq.ai/mcp?workspace=YOUR_WORKSPACE_ID"
 bearer_token_env_var = "TINQ_API_TOKEN"
 ```
 <!-- /tinq:codex -->
@@ -67,7 +68,7 @@ Run this, or add the JSON below to your user `mcp.json` (**MCP: Open User Config
 
 <!-- tinq:vscode-command -->
 ```bash
-code --add-mcp '{"name":"tinq","type":"http","url":"https://tinq-vhkg.onrender.com/mcp?workspace=${input:tinq-workspace}","headers":{"Authorization":"Bearer ${input:tinq-api-token}"},"inputs":[{"type":"promptString","id":"tinq-api-token","description":"Tinq API token","password":true},{"type":"promptString","id":"tinq-workspace","description":"Tinq Workspace id"}]}'
+code --add-mcp '{"name":"tinq","type":"http","url":"https://app.tinq.ai/mcp?workspace=${input:tinq-workspace}","headers":{"Authorization":"Bearer ${input:tinq-api-token}"},"inputs":[{"type":"promptString","id":"tinq-api-token","description":"Tinq API token","password":true},{"type":"promptString","id":"tinq-workspace","description":"Tinq Workspace id"}]}'
 ```
 <!-- /tinq:vscode-command -->
 
@@ -90,7 +91,7 @@ code --add-mcp '{"name":"tinq","type":"http","url":"https://tinq-vhkg.onrender.c
   "servers": {
     "tinq": {
       "type": "http",
-      "url": "https://tinq-vhkg.onrender.com/mcp?workspace=${input:tinq-workspace}",
+      "url": "https://app.tinq.ai/mcp?workspace=${input:tinq-workspace}",
       "headers": {
         "Authorization": "Bearer ${input:tinq-api-token}"
       }
@@ -112,7 +113,7 @@ Add this to `~/.cursor/mcp.json`, with your workspace id and token in place of t
 {
   "mcpServers": {
     "tinq": {
-      "url": "https://tinq-vhkg.onrender.com/mcp?workspace=YOUR_WORKSPACE_ID",
+      "url": "https://app.tinq.ai/mcp?workspace=YOUR_WORKSPACE_ID",
       "headers": {
         "Authorization": "Bearer YOUR_API_TOKEN"
       }
@@ -135,7 +136,7 @@ placeholders:
 {
   "mcpServers": {
     "tinq": {
-      "serverUrl": "https://tinq-vhkg.onrender.com/mcp?workspace=YOUR_WORKSPACE_ID",
+      "serverUrl": "https://app.tinq.ai/mcp?workspace=YOUR_WORKSPACE_ID",
       "headers": {
         "Authorization": "Bearer YOUR_API_TOKEN"
       }
@@ -147,8 +148,27 @@ placeholders:
 
 ## ChatGPT
 
-Not yet. ChatGPT connects only to MCP servers that sign in with OAuth, and Tinq's server takes an
-API token.
+ChatGPT signs you in to Tinq, so you don't need an API token or a workspace id. Custom MCP servers
+are on ChatGPT Business, Enterprise and Edu, on the web. On Business an admin or owner adds the
+server. On Enterprise and Edu, admins can also let chosen members add one.
+
+1. In ChatGPT, open **Plugins**, select the plus button, then **Add custom MCP server**.
+2. Name it `Tinq`. Under **Connection**, enter the server URL:
+
+   ```
+   https://app.tinq.ai/mcp
+   ```
+
+3. Under authentication, choose **OAuth**. ChatGPT registers itself with Tinq, so there's no client
+   id or secret to enter.
+4. Check **I understand and want to continue**, then select **Create as a plugin**, and install it.
+5. ChatGPT opens Tinq in your browser. Sign in if you aren't already, pick the workspace ChatGPT may
+   search, and select **Allow**.
+
+To search, type `@` in the prompt box and choose Tinq.
+
+Each person who uses the plugin signs in with their own Tinq account and picks one of their own
+workspaces. To search a different workspace, remove the plugin and add it again.
 
 ## The skill
 
