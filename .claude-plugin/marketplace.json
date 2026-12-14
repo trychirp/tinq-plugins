@@ -1,0 +1,14 @@
+{
+  "name": "tinq",
+  "description": "Tinq plugins for Claude Code.",
+  "owner": {
+    "name": "Chirp"
+  },
+  "plugins": [
+    {
+      "name": "tinq",
+      "source": "./",
+      "description": "Search a Tinq workspace's documents from your AI client through Tinq's MCP server."
+    }
+  ]
+}

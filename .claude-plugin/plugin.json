@@ -1,0 +1,31 @@
+{
+  "name": "tinq",
+  "version": "0.1.0",
+  "description": "Search a Tinq workspace's documents from your AI client through Tinq's MCP server.",
+  "author": {
+    "name": "Chirp"
+  },
+  "repository": "https://github.com/trychirp/tinq-plugins",
+  "license": "MIT",
+  "userConfig": {
+    "server_url": {
+      "type": "string",
+      "title": "Tinq URL",
+      "description": "Where Tinq runs, without a trailing slash. Change it only for a self-hosted Tinq.",
+      "default": "https://tinq-vhkg.onrender.com"
+    },
+    "api_token": {
+      "type": "string",
+      "title": "API token",
+      "description": "A Tinq API token with the mcp.read permission, from your profile menu, API Tokens.",
+      "sensitive": true,
+      "required": true
+    },
+    "workspace": {
+      "type": "string",
+      "title": "Workspace id",
+      "description": "The uuid in the workspace's address in Tinq.",
+      "required": true
+    }
+  }
+}
